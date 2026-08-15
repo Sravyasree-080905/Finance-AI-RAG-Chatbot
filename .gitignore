@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Environment variables / secrets
+.env
+.env.*
+!.env.example
+
+# Uploaded/generated files
+backend/uploads/
+backend/uploaded_files/
+
+# Logs
+*.log
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Generated RAG vector store
+backend/rag/vector_store.pkl
+# Generated RAG files
+backend/rag/*.pdf
+backend/rag/*.pyc
