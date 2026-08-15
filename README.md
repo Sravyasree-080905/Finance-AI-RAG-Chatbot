@@ -1,264 +1,454 @@
+Yes. Copy **everything inside this one block** and paste it directly into your root `README.md`. I’ve kept the four screenshot sections as placeholders so you can add the images afterward.
+
+````markdown
 # 💰 Finance AI RAG Chatbot
 
-> An AI-powered Multi-Agent Retrieval-Augmented Generation (RAG) chatbot that provides accurate, context-aware answers to finance-related queries using semantic search, vector databases, and Large Language Models.
+> An AI-powered Retrieval-Augmented Generation (RAG) chatbot for answering finance-related questions from uploaded financial documents.
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend-green)
 ![React](https://img.shields.io/badge/React-Frontend-blue)
 ![RAG](https://img.shields.io/badge/RAG-AI-orange)
 ![LLM](https://img.shields.io/badge/LLM-Powered-red)
-![FAISS](https://img.shields.io/badge/FAISS-VectorDB-purple)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
 ---
 
-# 📌 Project Overview
+## 📌 Project Overview
 
-Finance AI RAG Chatbot is an intelligent web-based assistant designed to answer finance-related questions using a Multi-Agent Retrieval-Augmented Generation (RAG) architecture.
+**Finance AI RAG Chatbot** is a web-based AI assistant that answers finance-related questions using information retrieved from uploaded PDF documents.
 
-Unlike traditional chatbots, the system retrieves relevant information from uploaded financial documents before generating responses. It combines semantic search, vector embeddings, document reranking, and Large Language Models (LLMs) to produce accurate, explainable, and context-aware answers while minimizing hallucinations.
+The system follows a Retrieval-Augmented Generation architecture. Financial documents are processed into text chunks, converted into vector embeddings, and stored for semantic retrieval. When a user asks a question, the system retrieves the most relevant information and uses a Large Language Model to generate a context-aware response.
 
-The application features a modern React frontend, a FastAPI backend, and an AI-powered retrieval pipeline for efficient document understanding and question answering.
+The application consists of a **React frontend** and a **FastAPI backend** with an AI-powered RAG pipeline.
 
 ---
 
-# ✨ Key Features
+## ✨ Key Features
 
 - 💬 AI-powered finance question answering
 - 📄 Upload and analyse financial PDF documents
 - 🔍 Retrieval-Augmented Generation (RAG)
-- 🤖 Multi-Agent AI architecture
-- 📚 Semantic search using FAISS Vector Database
-- ⚡ Intelligent document retrieval and reranking
-- 🧠 Hallucination reduction using retrieved context
-- 📊 Table-aware document reasoning
-- 📑 Context-aware answer generation
-- 🌐 Modern React-based chat interface
-- 🔒 Secure document processing
+- 🧠 Semantic search using Sentence Transformers
+- ⚡ Document retrieval and reranking
+- 📊 Financial and numerical question handling
+- 📝 Context-aware answer generation
+- 🎤 Audio transcription support
+- 🖼️ Image analysis support
+- 🌐 React-based chat interface
+- 🚀 FastAPI backend
 
 ---
 
-# 🛠️ Technology Stack
+## 🛠️ Technology Stack
 
-## Frontend
+### Frontend
+
 - React
 - JavaScript
 - HTML
 - CSS
+- Vite
+- React Icons
 
-## Backend
+### Backend
+
 - Python
 - FastAPI
 - Uvicorn
 
-## AI & Machine Learning
-- Large Language Models (LLMs)
-- LangChain
-- LlamaIndex
+### AI / Machine Learning
 
-## Retrieval
-- FAISS Vector Database
 - Sentence Transformers
-- Cross Encoder Reranker
+- Hugging Face Transformers
+- FLAN-T5
+- Cross Encoder
+- Large Language Models
 
-## Document Processing
+### Retrieval
+
+- Vector Embeddings
+- Cosine Similarity
+- Cross Encoder Reranking
+
+### Document Processing
+
+- PyPDF2
 - PDFPlumber
-- Recursive Character Text Splitter
+- LangChain Recursive Character Text Splitter
+
+### Additional AI Features
+
+- Whisper for Speech-to-Text
+- BLIP for Image Captioning
 
 ---
 
-# 📂 Project Structure
+## 📂 Project Structure
 
 ```text
 Finance-AI-RAG-Chatbot
 │
 ├── backend/
-│   ├── agents/
-│   ├── models/
-│   ├── vector_db/
+│   ├── rag/
+│   │   ├── pipeline.py
+│   │   └── test_chatbot.py
+│   │
+│   ├── routers/
+│   │   ├── chat.py
+│   │   ├── upload.py
+│   │   ├── image.py
+│   │   └── audio.py
+│   │
 │   ├── app.py
-│   ├── upload.py
 │   ├── requirements.txt
-│   └── ...
+│   └── README.md
 │
 ├── frontend/
 │   ├── src/
-│   ├── public/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   └── main.jsx
+│   │
 │   ├── package.json
-│   └── ...
-│
-├── datasets/
+│   ├── package-lock.json
+│   └── vite.config.js
 │
 ├── README.md
-├── LICENSE
 └── .gitignore
-```
+````
 
 ---
 
-# 🏗️ System Architecture
+## 🏗️ System Architecture
 
 ```text
-                 User
-                   │
-                   ▼
-          React Frontend
-                   │
-                   ▼
-           FastAPI Backend
-                   │
-                   ▼
-         Query Processing Agent
-                   │
-                   ▼
-       Document Retrieval Agent
-          (FAISS Vector Search)
-                   │
-                   ▼
-      Cross Encoder Reranking Agent
-                   │
-                   ▼
-        Reasoning & Response Agent
-                   │
-                   ▼
-       Large Language Model (LLM)
-                   │
-                   ▼
-          Final Response to User
+                    User
+                      │
+                      ▼
+              React Frontend
+                      │
+                      ▼
+              FastAPI Backend
+                      │
+          ┌───────────┴───────────┐
+          │                       │
+          ▼                       ▼
+     PDF Upload              User Query
+          │                       │
+          ▼                       ▼
+   Text Extraction         Query Embedding
+          │                       │
+          ▼                       ▼
+    Text Chunking          Semantic Retrieval
+          │                       │
+          ▼                       ▼
+     Embeddings             Relevant Chunks
+          │                       │
+          └───────────┬───────────┘
+                      ▼
+             Cross Encoder
+                Reranking
+                      │
+                      ▼
+              Relevant Context
+                      │
+                      ▼
+                LLM (FLAN-T5)
+                      │
+                      ▼
+              Generated Answer
+                      │
+                      ▼
+               React Chat UI
 ```
 
 ---
 
-# 🔄 Working Flow
+## 🔄 Working Flow
 
-1. User uploads one or more financial documents.
-2. The documents are processed and converted into text.
+1. User uploads a financial PDF document.
+2. The backend extracts text from the document.
 3. The extracted text is divided into smaller chunks.
-4. Vector embeddings are generated for every chunk.
-5. The embeddings are stored in a FAISS Vector Database.
+4. Sentence Transformers generate embeddings for the chunks.
+5. The embeddings are stored for retrieval.
 6. The user asks a finance-related question.
-7. The Retrieval Agent searches for the most relevant document chunks.
-8. A Cross Encoder reranks the retrieved results.
-9. The selected context is sent to the Large Language Model.
-10. The chatbot generates a context-aware response.
-11. The final answer is displayed through the React interface.
-
----
-## 📸 Application Screenshots
-
-### Home Page
-
-<img width="1690" height="860" alt="Screenshot 2026-07-30 075227" src="https://github.com/user-attachments/assets/caa05a02-aa0e-4a3a-9e53-22f0c5c8c7dc" />
-
-
-### Upload Documents
-
-<img width="1612" height="816" alt="image" src="https://github.com/user-attachments/assets/e39eab1e-c967-4646-b36a-a3a69400ffd5" />
-
-
-### Chat Interface
-
-<img width="1643" height="852" alt="image" src="https://github.com/user-attachments/assets/a6e85c72-2da5-4c38-aa0f-4477753a1442" />
-
-
-### Generated Response
-
-<img width="1553" height="1013" alt="image" src="https://github.com/user-attachments/assets/ac2a04ce-a501-49e6-bfb7-1de860bb4152" />
-
-
-# 🧠 Multi-Agent Pipeline
-
-- 📥 Document Upload Agent
-- 📄 Document Processing Agent
-- ✂️ Text Chunking Agent
-- 🔍 Retrieval Agent
-- 📊 Reranking Agent
-- 🤖 Reasoning Agent
-- 📝 Response Generation Agent
+7. The question is converted into an embedding.
+8. Semantic similarity is used to retrieve relevant chunks.
+9. A Cross Encoder reranks the retrieved chunks.
+10. The most relevant context is passed to the language model.
+11. The language model generates the final response.
+12. The answer is displayed in the React chat interface.
 
 ---
 
-# 📊 Example Query
+# 📸 Application Screenshots
 
-### User
+## 🏠 Home Page
+
+
+<img width="759" height="400" alt="image" src="https://github.com/user-attachments/assets/dcf670fe-df12-4cc5-80f8-91ffa71c1ef1" />
+
+
+---
+
+## 📄 Upload Documents
+
+<img width="786" height="407" alt="image" src="https://github.com/user-attachments/assets/9cd4c39d-eec2-4b51-ae4b-6af4d053fafb" />
+
+
+---
+
+## 💬 Chat Interface
+
+<img width="822" height="421" alt="image" src="https://github.com/user-attachments/assets/b1315f32-f229-4111-9e2d-c2f6a5955aab" />
+
+
+---
+
+## 🤖 Generated Response
+
+<img width="818" height="530" alt="image" src="https://github.com/user-attachments/assets/bda02d10-41a2-4b14-a8c4-a7b2a25a872c" />
+
+
+---
+
+## 🧠 RAG Pipeline
+
+The main RAG implementation is contained in:
 
 ```text
-What is the difference between a Mutual Fund and an ETF?
+backend/rag/pipeline.py
 ```
 
-### Chatbot Response
+The pipeline includes:
+
+* Embedding model loading
+* Vector store loading
+* Semantic retrieval
+* Cross Encoder reranking
+* Question type detection
+* Numerical information extraction
+* Context construction
+* LLM-based response generation
+* Confidence scoring
+
+---
+
+## 📊 Question Handling
+
+### General Finance Questions
+
+Example:
 
 ```text
-Mutual Funds and ETFs are investment vehicles that pool money from multiple investors.
-
-• Mutual Funds are priced once at the end of the trading day.
-
-• ETFs trade throughout the day like stocks.
-
-• ETFs generally have lower expense ratios and greater liquidity compared to Mutual Funds.
+What is working capital management?
 ```
 
+The system retrieves relevant context and generates an explanatory answer.
+
+### Comparison Questions
+
+Example:
+
+```text
+What is the difference between assets and liabilities?
+```
+
+The system identifies comparison-based queries and generates a structured response.
+
+### Numerical Questions
+
+Example:
+
+```text
+What was the net sales in 20X6?
+```
+
+The pipeline contains dedicated logic for extracting relevant financial values from retrieved context.
+
+### Investment Advice Questions
+
+The system can identify advice-oriented questions and provide general educational guidance.
+
+> This chatbot is intended for educational and informational purposes and does not provide personalized financial advice.
+
 ---
 
-# 🚀 Future Enhancements
+## 🖼️ Image Analysis
 
-- 📈 Live stock market integration
-- 📊 Financial dashboard and analytics
-- 📑 Automatic financial report summarisation
-- 🌍 Multi-language support
-- 🎤 Voice-enabled chatbot
-- ☁️ Cloud deployment
-- 👤 User authentication
-- 📱 Mobile application support
+The backend provides an image analysis endpoint using:
+
+```text
+Salesforce/blip-image-captioning-base
+```
+
+The model generates a textual description of an uploaded image.
 
 ---
 
-# 📦 Installation
+## 🎤 Audio Transcription
 
-### Clone the repository
+The backend supports audio transcription using:
+
+```text
+OpenAI Whisper
+```
+
+Uploaded audio is converted into text for further processing.
+
+---
+
+## 🚀 Installation
+
+### Clone the Repository
 
 ```bash
-git clone https://github.com/Mohana47596/Finance-AI-RAG-Chatbot.git
+git clone https://github.com/Sravyasree-080905/Finance-AI-RAG-Chatbot.git
+cd Finance-AI-RAG-Chatbot
 ```
 
-### Backend
+---
+
+## ⚙️ Backend Setup
 
 ```bash
 cd backend
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate it on Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
+```
+
+Start the FastAPI server:
+
+```bash
 uvicorn app:app --reload
 ```
 
-### Frontend
+Backend:
 
-```bash
-cd frontend
-npm install
-npm run dev
+```text
+http://127.0.0.1:8000
 ```
 
 ---
 
-# 🎯 Applications
+## 💻 Frontend Setup
 
-- Financial Question Answering
-- Investment Knowledge Assistant
-- Financial Report Analysis
-- Banking Support Assistant
-- Personal Finance Learning
-- AI-based Financial Research
+Open another terminal:
+
+```bash
+cd frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Frontend:
+
+```text
+http://localhost:5173
+```
 
 ---
 
-# 👩‍💻 Author
+## 🧪 Testing
 
-**Mohana Dokara**
+The RAG pipeline can be tested using:
+
+```bash
+python backend/rag/test_chatbot.py
+```
+
+The test file contains sample finance-related questions for evaluating the chatbot.
+
+---
+
+## 🔐 Git and Security
+
+Generated files and sensitive information are excluded from version control using `.gitignore`.
+
+The repository excludes:
+
+* Python cache files
+* Virtual environments
+* Environment variables
+* Uploaded documents
+* Generated vector stores
+* Node modules
+* Frontend build files
+
+---
+
+## 🔮 Future Enhancements
+
+* 📈 Live stock market data integration
+* 📊 Financial analytics dashboard
+* 📑 Automatic financial report summarization
+* 🔎 Improved table extraction
+* 🌍 Multi-language support
+* 🎤 Voice-based financial assistant
+* ☁️ Cloud deployment
+* 👤 User authentication
+* 📱 Mobile application
+* 🧠 More advanced agentic workflows
+
+---
+
+## 🎯 Applications
+
+* Financial Question Answering
+* Financial Document Analysis
+* Financial Report Understanding
+* Banking Support
+* Finance Education
+* Investment Knowledge Assistance
+* AI-powered Financial Research
+
+---
+
+## 👩‍💻 Author
+
+**Sravyasree Gedela**
 
 B.Tech Computer Science and Engineering
+MVGR College of Engineering, Vizianagaram
 
-AI & Machine Learning Enthusiast
+AI/ML & Software Development Enthusiast
 
-GitHub: https://github.com/Mohana47596
+GitHub:
+[https://github.com/Sravyasree-080905](https://github.com/Sravyasree-080905)
 
 ---
 
+## 📜 License
+
+This project is licensed under the MIT License.
+
+```
+```
