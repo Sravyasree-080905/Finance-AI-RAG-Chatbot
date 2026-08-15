@@ -1,4 +1,3 @@
----markdown
 # 💰 Finance AI RAG Chatbot
 
 > An AI-powered Retrieval-Augmented Generation (RAG) chatbot that answers finance-related questions using uploaded PDF documents, semantic search, document reranking, and Large Language Models.
